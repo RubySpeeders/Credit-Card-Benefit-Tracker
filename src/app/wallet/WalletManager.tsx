@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card } from '@prisma/client';
 import { saveWalletSelections } from '../actions/wallet';
 
@@ -10,11 +11,19 @@ interface WalletManagerProps {
   userId: string;
 }
 
-export default function WalletManager({ allCards, initialOwnedIds, userId }: WalletManagerProps) {
+type StatusMessage = {
+  type: 'success' | 'error';
+  text: string;
+} | null;
+
+export default function WalletManager({ allCards, initialOwnedIds }: WalletManagerProps) {
+  const router = useRouter();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set(initialOwnedIds));
   const [isSaving, setIsSaving] = useState(false);
+  const [status, setStatus] = useState<StatusMessage>(null);
 
   const toggleCard = (cardId: string) => {
+    setStatus(null); // Clear old messages when editing
     const next = new Set(selectedIds);
     if (next.has(cardId)) {
       next.delete(cardId);
@@ -26,24 +35,48 @@ export default function WalletManager({ allCards, initialOwnedIds, userId }: Wal
 
   const handleSave = async () => {
     setIsSaving(true);
+    setStatus(null);
     try {
-      // Convert the Set to an Array and send it to your Postgres database
       await saveWalletSelections(Array.from(selectedIds));
-      alert("Wallet saved successfully!"); 
+      setStatus({ type: 'success', text: 'Wallet saved! Taking you back to your cards...' });
+      setTimeout(() => {
+        router.push('/');
+      }, 800);
     } catch (error) {
-      console.error("Failed to save wallet:", error);
-      alert("Something went wrong.");
-    } finally {
+      console.error('Failed to save wallet:', error);
+      setStatus({ type: 'error', text: 'Could not save your wallet. Please try again.' });
       setIsSaving(false);
     }
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <div className="space-y-4 mb-8">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+      {status && (
+        <div
+          role="status"
+          className={`mb-6 flex items-center justify-between rounded-lg border px-4 py-3 text-sm font-medium ${
+            status.type === 'success'
+              ? 'bg-green-50 border-green-200 text-green-800'
+              : 'bg-red-50 border-red-200 text-red-800'
+          }`}
+        >
+          <span>{status.text}</span>
+          {status.type === 'error' && (
+            <button
+              onClick={() => setStatus(null)}
+              className="ml-4 text-red-600 hover:text-red-800 font-bold cursor-pointer"
+              aria-label="Dismiss error"
+            >
+              ✕
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
         {allCards.map((card) => (
-          <label 
-            key={card.id} 
+          <label
+            key={card.id}
             className="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
           >
             <input
@@ -54,7 +87,7 @@ export default function WalletManager({ allCards, initialOwnedIds, userId }: Wal
             />
             <div className="ml-4">
               <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">{card.issuer}</p>
-              <p className="text-lg font-medium text-gray-900">{card.name}</p>
+              <p className="text-base sm:text-lg font-medium text-gray-900">{card.name}</p>
             </div>
           </label>
         ))}
@@ -63,7 +96,7 @@ export default function WalletManager({ allCards, initialOwnedIds, userId }: Wal
       <button
         onClick={handleSave}
         disabled={isSaving}
-        className="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+        className="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 cursor-pointer"
       >
         {isSaving ? 'Saving...' : 'Save Wallet'}
       </button>
