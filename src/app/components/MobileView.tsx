@@ -16,7 +16,7 @@ export default function MobileView({ cards }: MobileViewProps) {
       {/* Mobile Header */}
       <div className="mb-4 text-center px-4">
         <h2 className="text-xl font-bold text-gray-800">My Wallet</h2>
-        <p className="text-sm text-gray-500">Swipe horizontally to see other cards</p>
+        {(cards.length > 1) && <p className="text-sm text-gray-500">Swipe horizontally to see other cards</p>}
       </div>
 
       {/* Swipeable Carousel Container */}
