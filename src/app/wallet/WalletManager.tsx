@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card } from '@prisma/client';
 import { saveWalletSelections } from '../actions/wallet';
@@ -21,9 +21,18 @@ export default function WalletManager({ allCards, initialOwnedIds }: WalletManag
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set(initialOwnedIds));
   const [isSaving, setIsSaving] = useState(false);
   const [status, setStatus] = useState<StatusMessage>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const toggleCard = (cardId: string) => {
-    setStatus(null); // Clear old messages when editing
+    setStatus(null);
     const next = new Set(selectedIds);
     if (next.has(cardId)) {
       next.delete(cardId);
@@ -39,7 +48,9 @@ export default function WalletManager({ allCards, initialOwnedIds }: WalletManag
     try {
       await saveWalletSelections(Array.from(selectedIds));
       setStatus({ type: 'success', text: 'Wallet saved! Taking you back to your cards...' });
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
+        setIsSaving(false);
+        setStatus(null);
         router.push('/');
       }, 800);
     } catch (error) {
