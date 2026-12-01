@@ -5,13 +5,13 @@ import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 
 export async function toggleBenefitUsage(userCardId: string, benefitId: string) {
-  // 1. Verify the user is signed in
+  // Verify the user is signed in
   const { userId } = await auth();
   if (!userId) {
     throw new Error('Unauthorized');
   }
 
-  // 2. Confirm this UserCard belongs to the signed-in user
+  // Confirm this UserCard belongs to the signed-in user
   const userCard = await prisma.userCard.findFirst({
     where: {
       id: userCardId,
@@ -23,7 +23,7 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
     throw new Error('Card not found in your wallet');
   }
 
-  // 3. Confirm the benefit belongs to that card and grab its value on the server
+  // Confirm the benefit belongs to that card and grab its value on the server
   const benefit = await prisma.benefit.findFirst({
     where: {
       id: benefitId,
@@ -35,7 +35,7 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
     throw new Error('Benefit not found for this card');
   }
 
-  // 4. Toggle: if a usage record already exists, delete it; otherwise create it
+  // Toggle: if a usage record already exists, delete it; otherwise create it
   const existingUsage = await prisma.userBenefitUsage.findFirst({
     where: {
       user_card_id: userCardId,
