@@ -31,6 +31,7 @@ export async function saveWalletSelections(selectedCardIds: string[]) {
 
   // 3. Tell Next.js to clear its cache for the wallet page so it shows the fresh data
   revalidatePath('/wallet');
+  revalidatePath('/');
   
   return { success: true };
 }
