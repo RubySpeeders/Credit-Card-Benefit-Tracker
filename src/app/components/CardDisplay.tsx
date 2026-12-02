@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import BenefitItem, { Benefit } from './BenefitItem';
+import { toggleBenefitUsage } from '@/app/actions/benefits';
 
 export type Card = {
   id: string;
@@ -9,25 +10,50 @@ export type Card = {
   issuer: string;
   annual_fee: number;
   benefits: Benefit[];
+  userCardId?: string;
+  usedBenefitIds?: string[];
 };
-
 interface CardDisplayProps {
   card: Card;
 }
 
 export default function CardDisplay({ card }: CardDisplayProps) {
-  const [usedBenefits, setUsedBenefits] = useState<Set<string>>(new Set());
+  const [usedBenefits, setUsedBenefits] = useState<Set<string>>(
+    () => new Set(card.usedBenefitIds ?? [])
+  );
 
-  const handleToggle = (benefitId: string) => {
+  const handleToggle = async (benefitId: string) => {
+    const wasUsed = usedBenefits.has(benefitId);
+
+    // Optimistically update the UI immediately
     setUsedBenefits((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(benefitId)) {
-        newSet.delete(benefitId);
+      const next = new Set(prev);
+      if (wasUsed) {
+        next.delete(benefitId);
       } else {
-        newSet.add(benefitId);
+        next.add(benefitId);
       }
-      return newSet;
+      return next;
     });
+
+    // If signed out (preview mode), stop here
+    if (!card.userCardId) return;
+
+    // Persist to Postgres; revert if the request fails
+    try {
+      await toggleBenefitUsage(card.userCardId, benefitId);
+    } catch (error) {
+      console.error('Failed to toggle benefit:', error);
+      setUsedBenefits((prev) => {
+        const reverted = new Set(prev);
+        if (wasUsed) {
+          reverted.add(benefitId);
+        } else {
+          reverted.delete(benefitId);
+        }
+        return reverted;
+      });
+    }
   };
 
   return (
@@ -37,14 +63,14 @@ export default function CardDisplay({ card }: CardDisplayProps) {
         <h2 className="text-xl font-bold text-gray-900 leading-tight mt-1">{card.name}</h2>
         <p className="mt-2 text-sm font-medium text-gray-700">Annual Fee: ${card.annual_fee}</p>
       </div>
-      
+
       <div className="space-y-4">
         {card.benefits.map((benefit) => (
-          <BenefitItem 
-            key={benefit.id} 
-            benefit={benefit} 
-            isUsed={usedBenefits.has(benefit.id)} 
-            onToggle={handleToggle} 
+          <BenefitItem
+            key={benefit.id}
+            benefit={benefit}
+            isUsed={usedBenefits.has(benefit.id)}
+            onToggle={handleToggle}
           />
         ))}
       </div>
