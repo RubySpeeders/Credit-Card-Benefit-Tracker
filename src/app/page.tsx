@@ -33,13 +33,20 @@ async function DashboardContent() {
       card: {
         include: { benefits: true },
       },
+      usages: {
+        select: { benefit_id: true },
+      },
     },
     orderBy: {
       card: { issuer: 'asc' },
     },
   });
 
-  const cards = userCards.map((uc) => uc.card);
+  const cards = userCards.map((uc) => ({
+    ...uc.card,
+    userCardId: uc.id,
+    usedBenefitIds: uc.usages.map((u) => u.benefit_id),
+  }));
 
   // Signed-in user with no cards yet: show empty state
   if (cards.length === 0) {

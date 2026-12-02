@@ -40,7 +40,7 @@ export default function DesktopView({ cards }: DesktopViewProps) {
 
       {/* Main Content Area */}
       <div className="w-2/3 p-8 flex justify-center items-start bg-slate-50">
-        {selectedCard && <CardDisplay card={selectedCard} />}
+        {selectedCard && <CardDisplay card={selectedCard} key={selectedCard.id}/>}
       </div>
     </div>
   );
