@@ -7,24 +7,60 @@
     "benefits": [
       {
         "id": "amex-plat-uber",
-        "title": "$200 Uber Cash",
-        "monetary_value": 200,
+        "title": "Uber Cash",
+        "monetary_value": 15,
         "reset_interval": "monthly",
-        "description": "Up to $15 per month, plus a $20 bonus in December."
+        "description": "Up to $15 per month, plus a $20 bonus in December ($200/yr total) for U.S. Uber rides or Uber Eats."
+      },
+      {
+        "id": "amex-plat-digital",
+        "title": "Digital Entertainment Credit",
+        "monetary_value": 25,
+        "reset_interval": "monthly",
+        "description": "Up to $25 per month ($300/yr) on eligible streaming and digital subscriptions (enrollment required)."
+      },
+      {
+        "id": "amex-plat-walmart",
+        "title": "Walmart+ Credit",
+        "monetary_value": 13,
+        "reset_interval": "monthly",
+        "description": "Up to $12.95 per month (plus applicable taxes) for a monthly Walmart+ membership."
       },
       {
         "id": "amex-plat-resy",
-        "title": "$400 Resy Credit",
-        "monetary_value": 400,
+        "title": "Resy Credit",
+        "monetary_value": 100,
         "reset_interval": "quarterly",
-        "description": "Up to $100 per quarter on eligible Resy restaurant purchases."
+        "description": "Up to $100 per quarter ($400/yr) on eligible Resy restaurant purchases."
       },
       {
         "id": "amex-plat-hotel",
-        "title": "$600 Hotel Credit",
-        "monetary_value": 600,
+        "title": "Hotel Credit",
+        "monetary_value": 300,
         "reset_interval": "semi-annually",
-        "description": "Up to $300 semi-annually on prepaid Fine Hotels + Resorts or The Hotel Collection via Amex Travel."
+        "description": "Up to $300 semi-annually ($600/yr) on prepaid Fine Hotels + Resorts or The Hotel Collection via Amex Travel."
+      },
+
+      {
+        "id": "amex-plat-airline",
+        "title": "Airline Fee Credit",
+        "monetary_value": 200,
+        "reset_interval": "annually",
+        "description": "Up to $200 per calendar year in incidental fees with one selected qualifying airline."
+      },
+      {
+        "id": "amex-plat-clear",
+        "title": "CLEAR Plus Credit",
+        "monetary_value": 199,
+        "reset_interval": "annually",
+        "description": "Up to $199 per calendar year toward a CLEAR Plus membership."
+      },
+      {
+        "id": "amex-plat-global-entry",
+        "title": "Global Entry / TSA PreCheck",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 every 4 years for Global Entry (or up to $85 every 4.5 years for TSA PreCheck)."
       }
     ]
   },
@@ -35,18 +71,53 @@
     "annual_fee": 795,
     "benefits": [
       {
-        "id": "csr-travel",
-        "title": "$300 Annual Travel Credit",
-        "monetary_value": 300,
-        "reset_interval": "annually",
-        "description": "Automatically applied to eligible travel purchases each account anniversary year."
+        "id": "csr-lyft",
+        "title": "Lyft In-App Credit",
+        "monetary_value": 10,
+        "reset_interval": "monthly",
+        "description": "Up to $10 per month ($120/yr) in Lyft in-app credits."
       },
       {
         "id": "csr-dining",
-        "title": "$300 Dining Credit",
-        "monetary_value": 300,
+        "title": "Dining Credit",
+        "monetary_value": 150,
         "reset_interval": "semi-annually",
-        "description": "Up to $150 per half-year via Sapphire Exclusive Table restaurants."
+        "description": "Up to $150 from Jan–Jun and $150 from Jul–Dec ($300/yr) at Sapphire Reserve Exclusive Tables restaurants."
+      },
+      {
+        "id": "csr-stubhub",
+        "title": "StubHub / viagogo Credit",
+        "monetary_value": 150,
+        "reset_interval": "semi-annually",
+        "description": "Up to $150 from Jan–Jun and $150 from Jul–Dec ($300/yr) on concert and event tickets (activation required)."
+      },
+      {
+        "id": "csr-edit-hotel",
+        "title": "The Edit Hotel Credit",
+        "monetary_value": 500,
+        "reset_interval": "annually",
+        "description": "Up to $250 per qualifying prepaid 2+ night stay with The Edit, up to $500 per calendar year."
+      },
+      {
+        "id": "csr-peloton",
+        "title": "Peloton Membership Credit",
+        "monetary_value": 120,
+        "reset_interval": "annually",
+        "description": "Up to $120 per calendar year toward eligible Peloton memberships (activation required)."
+      },
+      {
+        "id": "csr-travel",
+        "title": "Annual Travel Credit",
+        "monetary_value": 300,
+        "reset_interval": "anniversary",
+        "description": "Automatically applied to eligible travel purchases each account anniversary year."
+      },
+      {
+        "id": "csr-global-entry",
+        "title": "Global Entry / TSA PreCheck / NEXUS",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 statement credit every 4 years for application fees."
       }
     ]
   },
@@ -58,10 +129,176 @@
     "benefits": [
       {
         "id": "csp-hotel",
-        "title": "$100 Chase Travel Hotel Credit",
-        "monetary_value": 100,
+        "title": "Chase Travel Hotel Credit",
+        "monetary_value": 50,
+        "reset_interval": "anniversary",
+        "description": "Up to $50 in statement credits each account anniversary year for hotel stays booked through Chase Travel."
+      }
+    ]
+  },
+  {
+    "id": "amex-hilton-aspire",
+    "name": "Hilton Honors American Express Aspire Card",
+    "issuer": "American Express",
+    "annual_fee": 550,
+    "benefits": [
+      {
+        "id": "aspire-flight",
+        "title": "Flight Credit",
+        "monetary_value": 50,
+        "reset_interval": "quarterly",
+        "description": "Up to $50 per quarter ($200/yr) on flights booked directly with an airline or via Amex Travel."
+      },
+      {
+        "id": "aspire-resort",
+        "title": "Hilton Resort Credit",
+        "monetary_value": 200,
+        "reset_interval": "semi-annually",
+        "description": "Up to $200 from Jan–Jun and $200 from Jul–Dec ($400/yr) on eligible charges at participating Hilton Resorts."
+      },
+      {
+        "id": "aspire-clear",
+        "title": "CLEAR Plus Credit",
+        "monetary_value": 199,
         "reset_interval": "annually",
-        "description": "Annual credit for hotel bookings made through Chase Travel."
+        "description": "Up to $199 per calendar year toward a CLEAR Plus membership."
+      },
+      {
+        "id": "aspire-fna",
+        "title": "Annual Free Night Reward",
+        "monetary_value": 500,
+        "reset_interval": "anniversary",
+        "description": "One standard room Free Night Reward certificate issued each cardmember anniversary year."
+      }
+    ]
+  },
+  {
+    "id": "amex-delta-reserve",
+    "name": "Delta SkyMiles Reserve American Express Card",
+    "issuer": "American Express",
+    "annual_fee": 650,
+    "benefits": [
+      {
+        "id": "delta-res-resy",
+        "title": "Resy Credit",
+        "monetary_value": 20,
+        "reset_interval": "monthly",
+        "description": "Up to $20 per month ($240/yr) at eligible U.S. Resy restaurants (enrollment required)."
+      },
+      {
+        "id": "delta-res-rideshare",
+        "title": "Rideshare Credit",
+        "monetary_value": 10,
+        "reset_interval": "monthly",
+        "description": "Up to $10 per month ($120/yr) on eligible U.S. rideshare purchases (enrollment required)."
+      },
+      {
+        "id": "delta-res-stays",
+        "title": "Delta Stays Credit",
+        "monetary_value": 200,
+        "reset_interval": "annually",
+        "description": "Up to $200 per calendar year on prepaid hotels or vacation rentals booked through Delta Stays."
+      },
+      {
+        "id": "delta-res-companion",
+        "title": "Annual Companion Certificate",
+        "monetary_value": 500,
+        "reset_interval": "anniversary",
+        "description": "One First Class, Delta Comfort+, or Main Cabin domestic/select international round-trip Companion Certificate each renewal."
+      },
+      {
+        "id": "delta-res-guest-passes",
+        "title": "4 Delta Sky Club Guest Passes",
+        "monetary_value": 200,
+        "reset_interval": "anniversary",
+        "description": "Four one-time guest passes to Delta Sky Club each Medallion Year."
+      },
+      {
+        "id": "delta-res-global-entry",
+        "title": "Global Entry / TSA PreCheck",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 every 4 years for Global Entry (or up to $85 every 4.5 years for TSA PreCheck)."
+      }
+    ]
+  },
+  {
+    "id": "capital-one-venture-x",
+    "name": "Capital One Venture X Rewards Credit Card",
+    "issuer": "Capital One",
+    "annual_fee": 395,
+    "benefits": [
+      {
+        "id": "vx-travel",
+        "title": "Annual Travel Credit",
+        "monetary_value": 300,
+        "reset_interval": "anniversary",
+        "description": "Up to $300 in credits each account anniversary year for bookings through Capital One Travel."
+      },
+      {
+        "id": "vx-anniversary-miles",
+        "title": "10,000 Anniversary Bonus Miles",
+        "monetary_value": 100,
+        "reset_interval": "anniversary",
+        "description": "10,000 bonus miles (worth at least $100 toward travel) every year starting on your first anniversary."
+      },
+      {
+        "id": "vx-global-entry",
+        "title": "Global Entry / TSA PreCheck",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 statement credit every 4 years for Global Entry or TSA PreCheck."
+      }
+    ]
+  },
+  {
+    "id": "amex-gold",
+    "name": "American Express Gold Card",
+    "issuer": "American Express",
+    "annual_fee": 325,
+    "benefits": [
+      {
+        "id": "amex-gold-uber",
+        "title": "Uber Cash",
+        "monetary_value": 10,
+        "reset_interval": "monthly",
+        "description": "Up to $10 per month ($120/yr) in Uber Cash for U.S. Uber rides or Uber Eats."
+      },
+      {
+        "id": "amex-gold-dining",
+        "title": "Dining Credit",
+        "monetary_value": 10,
+        "reset_interval": "monthly",
+        "description": "Up to $10 per month ($120/yr) at Grubhub, The Cheesecake Factory, Goldbelly, Wine.com, and Five Guys (enrollment required)."
+      },
+      {
+        "id": "amex-gold-dunkin",
+        "title": "Dunkin' Credit",
+        "monetary_value": 7,
+        "reset_interval": "monthly",
+        "description": "Up to $7 per month ($84/yr) at U.S. Dunkin' locations (enrollment required)."
+      },
+      {
+        "id": "amex-gold-resy",
+        "title": "Resy Credit",
+        "monetary_value": 50,
+        "reset_interval": "semi-annually",
+        "description": "Up to $50 from Jan–Jun and $50 from Jul–Dec ($100/yr) at U.S. Resy restaurants (enrollment required)."
+      }
+    ]
+  },
+  {
+    "id": "citi-costco-anywhere",
+    "name": "Costco Anywhere Visa Card by Citi",
+    "issuer": "Citi",
+    "annual_fee": 0,
+    "benefits": [
+      {
+        "id": "costco-cashback-cert",
+        "title": "Annual Cash Back Certificate",
+        "monetary_value": 0,
+        "reset_interval": "annually",
+        "description": "Issued every February after your billing statement closes—redeem in-warehouse at Costco or via direct deposit before December 31."
       }
     ]
   }
