@@ -4,6 +4,7 @@ import { auth } from '@clerk/nextjs/server';
 import DesktopView from '../app/components/DesktopView';
 import MobileView from '../app/components/MobileView';
 import { prisma } from '@/lib/prisma';
+import { getPeriodStart } from '@/lib/reset-periods';
 
 async function DashboardContent() {
   const { userId } = await auth();
@@ -26,7 +27,7 @@ async function DashboardContent() {
     );
   }
 
-  // Signed-in user: fetch only the cards saved in their wallet
+  // Signed-in user: fetch saved wallet cards + usage timestamps
   const userCards = await prisma.userCard.findMany({
     where: { user_id: userId },
     include: {
@@ -34,7 +35,10 @@ async function DashboardContent() {
         include: { benefits: true },
       },
       usages: {
-        select: { benefit_id: true },
+        select: {
+          benefit_id: true,
+          used_date: true,
+        },
       },
     },
     orderBy: {
@@ -42,14 +46,8 @@ async function DashboardContent() {
     },
   });
 
-  const cards = userCards.map((uc) => ({
-    ...uc.card,
-    userCardId: uc.id,
-    usedBenefitIds: uc.usages.map((u) => u.benefit_id),
-  }));
-
   // Signed-in user with no cards yet: show empty state
-  if (cards.length === 0) {
+  if (userCards.length === 0) {
     return (
       <div className="max-w-md mx-auto mt-8 bg-white rounded-xl border border-gray-200 shadow-sm p-8 text-center">
         <h2 className="text-xl font-bold text-gray-900">Your wallet is empty</h2>
@@ -65,6 +63,30 @@ async function DashboardContent() {
       </div>
     );
   }
+
+  const now = new Date();
+
+  const cards = userCards.map((uc) => {
+    const usedBenefitIds = uc.card.benefits
+      .filter((benefit) => {
+        const periodStart = getPeriodStart(
+          benefit.reset_interval,
+          uc.open_date,
+          now
+        );
+        return uc.usages.some(
+          (usage) =>
+            usage.benefit_id === benefit.id && usage.used_date >= periodStart
+        );
+      })
+      .map((benefit) => benefit.id);
+
+    return {
+      ...uc.card,
+      userCardId: uc.id,
+      usedBenefitIds,
+    };
+  });
 
   return (
     <>

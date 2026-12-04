@@ -3,6 +3,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
+import { getPeriodStart } from '@/lib/reset-periods';
 
 export async function toggleBenefitUsage(userCardId: string, benefitId: string) {
   // Verify the user is signed in
@@ -23,7 +24,7 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
     throw new Error('Card not found in your wallet');
   }
 
-  // Confirm the benefit belongs to that card and grab its value on the server
+  // Confirm the benefit belongs to that card and grab its value & interval
   const benefit = await prisma.benefit.findFirst({
     where: {
       id: benefitId,
@@ -35,17 +36,35 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
     throw new Error('Benefit not found for this card');
   }
 
-  // Toggle: if a usage record already exists, delete it; otherwise create it
+  // Find the start of the current reset window for this specific benefit
+  const now = new Date();
+  const periodStart = getPeriodStart(
+    benefit.reset_interval,
+    userCard.open_date,
+    now
+  );
+
+  // Check if a usage record exists in the current period
   const existingUsage = await prisma.userBenefitUsage.findFirst({
     where: {
       user_card_id: userCardId,
       benefit_id: benefitId,
+      used_date: {
+        gte: periodStart,
+      },
     },
   });
 
   if (existingUsage) {
-    await prisma.userBenefitUsage.delete({
-      where: { id: existingUsage.id },
+    // Remove usage row(s) from the current period only, keeping historical rows intact
+    await prisma.userBenefitUsage.deleteMany({
+      where: {
+        user_card_id: userCardId,
+        benefit_id: benefitId,
+        used_date: {
+          gte: periodStart,
+        },
+      },
     });
     revalidatePath('/');
     return { used: false };
@@ -55,7 +74,7 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
     data: {
       user_card_id: userCardId,
       benefit_id: benefitId,
-      used_date: new Date(),
+      used_date: now,
       amount_saved: benefit.monetary_value,
     },
   });
