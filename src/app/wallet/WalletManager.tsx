@@ -179,27 +179,46 @@ export default function WalletManager({
               </label>
 
               {isSelected && (
-                <div className="mx-4 pt-2.5 pb-3.5 pl-9 border-t border-gray-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <label
-                    htmlFor={`anniversary-${card.id}`}
-                    className="text-xs sm:text-sm font-medium text-gray-600"
-                  >
-                    Anniversary / renewal month
-                  </label>
-                  <select
-                    id={`anniversary-${card.id}`}
-                    value={selectedMonth}
-                    onChange={(e) => updateMonth(card.id, Number(e.target.value))}
-                    className="w-full sm:w-44 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
-                  >
-                    {MONTH_NAMES.map((monthName, index) => (
-                      <option key={monthName} value={index}>
-                        {monthName}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
+  <div className="mx-4 pt-2.5 pb-3.5 pl-9 border-t border-gray-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <label
+      htmlFor={`anniversary-${card.id}`}
+      className="text-xs sm:text-sm font-medium text-gray-600"
+    >
+      Anniversary / renewal month
+    </label>
+
+    <div className="relative w-full sm:w-44">
+      <select
+        id={`anniversary-${card.id}`}
+        value={selectedMonth}
+        onChange={(e) => updateMonth(card.id, Number(e.target.value))}
+        className="w-full appearance-none rounded-md border border-gray-300 bg-white pl-3 pr-9 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+      >
+        {MONTH_NAMES.map((monthName, index) => (
+          <option key={monthName} value={index}>
+            {monthName}
+          </option>
+        ))}
+      </select>
+
+      {/* Custom Caret — adjust right-3 to nudge it closer or further from the border */}
+      <svg
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </div>
+  </div>
+)}
             </div>
           );
         })}
