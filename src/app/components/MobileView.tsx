@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import CardDisplay, { Card } from './CardDisplay';
 
 interface MobileViewProps {
@@ -8,6 +7,7 @@ interface MobileViewProps {
 }
 
 export default function MobileView({ cards }: MobileViewProps) {
+
   if (!cards || cards.length === 0) return null;
 
   return (

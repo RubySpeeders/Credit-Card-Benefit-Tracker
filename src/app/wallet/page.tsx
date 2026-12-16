@@ -4,8 +4,11 @@ import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import WalletManager from './WalletManager';
 import Loading from './loading';
+import { ensureUserInDb } from '@/lib/ensure-user';
 
 async function WalletDataFetcher() {
+  await ensureUserInDb;
+
   const user = await currentUser();
 
   if (!user) {

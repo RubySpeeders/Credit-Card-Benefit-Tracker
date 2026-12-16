@@ -3,11 +3,14 @@ import Link from 'next/link';
 import { auth } from '@clerk/nextjs/server';
 import DesktopView from '../app/components/DesktopView';
 import MobileView from '../app/components/MobileView';
+import Loading from './wallet/loading';
 import { prisma } from '@/lib/prisma';
 import { getPeriodStart } from '@/lib/reset-periods';
 
 async function DashboardContent() {
-  const { userId } = await auth();
+  const { userId, sessionClaims } = await auth();
+  const username = sessionClaims?.username;
+  console.log(sessionClaims, 'username here!')
 
   // Signed-out visitor: show all cards as a preview
   if (!userId) {
@@ -101,11 +104,7 @@ export default function Home() {
     <main className="min-h-screen bg-gray-100 py-6 sm:py-10 px-4 font-sans">
       <div className="max-w-7xl mx-auto">
         <Suspense
-          fallback={
-            <div className="flex items-center justify-center min-h-100">
-              <p className="text-gray-500 font-medium animate-pulse">Loading your wallet...</p>
-            </div>
-          }
+          fallback={<Loading/>}
         >
           <DashboardContent />
         </Suspense>
