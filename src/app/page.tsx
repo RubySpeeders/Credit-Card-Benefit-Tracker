@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { auth } from '@clerk/nextjs/server';
 import DesktopView from '../app/components/DesktopView';
 import MobileView from '../app/components/MobileView';
-import Loading from './wallet/Loading';
+import Loading from './wallet/loading';
 import { prisma } from '@/lib/prisma';
 import { getPeriodStart } from '@/lib/reset-periods';
 

@@ -3,7 +3,7 @@ import { currentUser } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import WalletManager from './WalletManager';
-import Loading from './Loading';
+import Loading from './loading';
 import { ensureUserInDb } from '@/lib/ensure-user';
 
 async function WalletDataFetcher() {
