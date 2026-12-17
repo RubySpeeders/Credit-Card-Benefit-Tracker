@@ -324,39 +324,68 @@
     ]
   },
   {
-  "id": "amex-marriott-brilliant",
-  "name": "Marriott Bonvoy Brilliant American Express Card",
-  "issuer": "American Express",
-  "annual_fee": 650,
-  "benefits": [
-    {
-      "id": "amex-brilliant-dining",
-      "title": "Brilliant Dining Credit",
-      "monetary_value": 25,
-      "reset_interval": "monthly",
-      "description": "Up to $25 per month ($300/year) in statement credits at eligible restaurants worldwide."
-    },
-    {
-      "id": "amex-brilliant-fna",
-      "title": "Free Night Award (Up to 85k Points)",
-      "monetary_value": 0,
-      "reset_interval": "anniversary",
-      "description": "1 Free Night Award (redemption level at or under 85,000 Marriott Bonvoy points) each year after your card renewal month."
-    },
-    {
-      "id": "amex-brilliant-property",
-      "title": "Ritz-Carlton & St. Regis Property Credit",
-      "monetary_value": 100,
-      "reset_interval": "anniversary",
-      "description": "Up to $100 property credit for qualifying charges on a 2-night minimum direct booking (special rate) at The Ritz-Carlton or St. Regis."
-    },
-    {
-      "id": "amex-brilliant-global-entry",
-      "title": "Global Entry / TSA PreCheck Credit",
-      "monetary_value": 120,
-      "reset_interval": "every-4-years",
-      "description": "Up to $120 every 4 years for Global Entry (or up to $85 for TSA PreCheck) application fee."
-    }
-  ]
-}
+    "id": "boa-premium-rewards-elite",
+    "name": "Bank of America Premium Rewards Elite",
+    "issuer": "Bank of America",
+    "annual_fee": 550,
+    "benefits": [
+      {
+        "id": "boa-airline-incidental-credit",
+        "title": "Airline Incidental Statement Credit",
+        "monetary_value": 300,
+        "reset_interval": "annually",
+        "description": "Up to $300 annually in Airline Incidental Statement Credits for qualifying purchases such as seat upgrades, baggage fees, airline lounge fees and in-flight services."
+      },
+      {
+        "id": "boa-lifestyle-credit",
+        "title": "Lifestyle Credit",
+        "monetary_value": 150,
+        "reset_interval": "annually",
+        "description": "Up to $150 annually for lifestyle conveniences including video streaming services, food delivery, fitness subscriptions and rideshare services."
+      },
+      {
+        "id": "boa-global-entry",
+        "title": "Global Entry / TSA PreCheck",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 statement credit every 4 years for Global Entry or TSA PreCheck."
+      }
+    ]
+  },
+  {
+    "id": "amex-marriott-brilliant",
+    "name": "Marriott Bonvoy Brilliant American Express Card",
+    "issuer": "American Express",
+    "annual_fee": 650,
+    "benefits": [
+      {
+        "id": "amex-brilliant-dining",
+        "title": "Brilliant Dining Credit",
+        "monetary_value": 25,
+        "reset_interval": "monthly",
+        "description": "Up to $25 per month ($300/year) in statement credits at eligible restaurants worldwide."
+      },
+      {
+        "id": "amex-brilliant-fna",
+        "title": "Free Night Award (Up to 85k Points)",
+        "monetary_value": 0,
+        "reset_interval": "anniversary",
+        "description": "1 Free Night Award (redemption level at or under 85,000 Marriott Bonvoy points) each year after your card renewal month."
+      },
+      {
+        "id": "amex-brilliant-property",
+        "title": "Ritz-Carlton & St. Regis Property Credit",
+        "monetary_value": 100,
+        "reset_interval": "anniversary",
+        "description": "Up to $100 property credit for qualifying charges on a 2-night minimum direct booking (special rate) at The Ritz-Carlton or St. Regis."
+      },
+      {
+        "id": "amex-brilliant-global-entry",
+        "title": "Global Entry / TSA PreCheck Credit",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 every 4 years for Global Entry (or up to $85 for TSA PreCheck) application fee."
+      }
+    ]
+  }
 ]
