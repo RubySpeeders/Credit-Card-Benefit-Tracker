@@ -301,5 +301,34 @@
         "description": "Issued every February after your billing statement closes—redeem in-warehouse at Costco or via direct deposit before December 31."
       }
     ]
+  },
+  {
+    "id": "boa-premium-rewards-elite",
+    "name": "Bank of America Premium Rewards Elite",
+    "issuer": "Bank of America",
+    "annual_fee": 550,
+    "benefits": [
+      {
+        "id": "boa-airline-incidental-credit",
+        "title": "Airline Incidental Statement Credit",
+        "monetary_value": 300,
+        "reset_interval": "annually",
+        "description": "Up to $300 annually in Airline Incidental Statement Credits for qualifying purchases such as seat upgrades, baggage fees, airline lounge fees and in-flight services."
+      },
+      {
+        "id": "boa-lifestyle-credit",
+        "title": "Lifestyle Credit",
+        "monetary_value": 150,
+        "reset_interval": "annually",
+        "description": "Up to $150 annually for lifestyle conveniences including video streaming services, food delivery, fitness subscriptions and rideshare services."
+      },
+      {
+        "id": "boa-global-entry",
+        "title": "Global Entry / TSA PreCheck",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 statement credit every 4 years for Global Entry or TSA PreCheck."
+      }
+    ]
   }
 ]
