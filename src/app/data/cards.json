@@ -61,7 +61,14 @@
         "monetary_value": 120,
         "reset_interval": "every-4-years",
         "description": "Up to $120 every 4 years for Global Entry (or up to $85 every 4.5 years for TSA PreCheck)."
-      }
+      },
+      {
+  "id": "amex-plat-oura",
+  "title": "Oura Ring Credit",
+  "monetary_value": 200,
+  "reset_interval": "annually",
+  "description": "Up to $200 in statement credits each calendar year on Oura Ring purchases at ouraring.com (enrollment required)."
+}
     ]
   },
   {
@@ -100,10 +107,10 @@
       },
       {
         "id": "csr-peloton",
-        "title": "Peloton Membership Credit",
-        "monetary_value": 120,
-        "reset_interval": "annually",
-        "description": "Up to $120 per calendar year toward eligible Peloton memberships (activation required)."
+         "title": "Peloton Membership Credit",
+  "monetary_value": 10,
+  "reset_interval": "monthly",
+  "description": "Up to $10 per month ($120/year) toward an eligible Peloton App or All-Access membership through Dec 31, 2027 (activation required)."
       },
       {
         "id": "csr-travel",
@@ -118,7 +125,14 @@
         "monetary_value": 120,
         "reset_interval": "every-4-years",
         "description": "Up to $120 statement credit every 4 years for application fees."
-      }
+      },
+      {
+  "id": "csr-doordash-15",
+  "title": "DoorDash Promo",
+  "monetary_value": 15,
+  "reset_interval": "monthly",
+  "description": "Up to $15 per month off any qualifying DoorDash order (including restaurants) with active DashPass."
+}
     ]
   },
   {
@@ -133,7 +147,14 @@
         "monetary_value": 50,
         "reset_interval": "anniversary",
         "description": "Up to $50 in statement credits each account anniversary year for hotel stays booked through Chase Travel."
-      }
+      },
+      {
+  "id": "csp-doordash-10",
+  "title": "DoorDash Non-Restaurant Promo",
+  "monetary_value": 10,
+  "reset_interval": "monthly",
+  "description": "Up to $10 per month off one qualifying non-restaurant DoorDash order (grocery, convenience, or retail) with active DashPass."
+}
     ]
   },
   {
@@ -328,6 +349,42 @@
         "monetary_value": 120,
         "reset_interval": "every-4-years",
         "description": "Up to $120 statement credit every 4 years for Global Entry or TSA PreCheck."
+      }
+    ]
+  },
+  {
+    "id": "amex-marriott-brilliant",
+    "name": "Marriott Bonvoy Brilliant American Express Card",
+    "issuer": "American Express",
+    "annual_fee": 650,
+    "benefits": [
+      {
+        "id": "amex-brilliant-dining",
+        "title": "Brilliant Dining Credit",
+        "monetary_value": 25,
+        "reset_interval": "monthly",
+        "description": "Up to $25 per month ($300/year) in statement credits at eligible restaurants worldwide."
+      },
+      {
+        "id": "amex-brilliant-fna",
+        "title": "Free Night Award (Up to 85k Points)",
+        "monetary_value": 0,
+        "reset_interval": "anniversary",
+        "description": "1 Free Night Award (redemption level at or under 85,000 Marriott Bonvoy points) each year after your card renewal month."
+      },
+      {
+        "id": "amex-brilliant-property",
+        "title": "Ritz-Carlton & St. Regis Property Credit",
+        "monetary_value": 100,
+        "reset_interval": "anniversary",
+        "description": "Up to $100 property credit for qualifying charges on a 2-night minimum direct booking (special rate) at The Ritz-Carlton or St. Regis."
+      },
+      {
+        "id": "amex-brilliant-global-entry",
+        "title": "Global Entry / TSA PreCheck Credit",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 every 4 years for Global Entry (or up to $85 for TSA PreCheck) application fee."
       }
     ]
   }
