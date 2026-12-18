@@ -40,14 +40,15 @@ async function WalletDataFetcher() {
 
 export default function WalletPage() {
   return (
-    <main className="min-h-screen bg-gray-100 py-8 sm:py-12 px-4 font-sans">
-      <div className="max-w-3xl mx-auto">
+    <main className="min-h-screen bg-gray-100 px-4 py-8 font-sans sm:py-12">
+      <div className="mx-auto max-w-3xl">
         <header className="mb-6 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
             Manage Wallet
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-gray-600">
-            Select the cards you own and set their renewal month so anniversary perks reset on schedule.
+          <p className="mt-2 text-sm text-gray-600 sm:text-base">
+            Select the cards you own and set their renewal month so anniversary perks
+            reset on schedule.
           </p>
         </header>
 

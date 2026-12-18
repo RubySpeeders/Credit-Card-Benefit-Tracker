@@ -35,17 +35,17 @@ export default function MobileView({ cards, userName }: MobileViewProps) {
   };
 
   return (
-    <div className="flex md:hidden flex-col w-full">
+    <div className="flex w-full flex-col md:hidden">
       {/* Slim Single-Line Greeting + Card Dots */}
       {(userName || cards.length > 1) && (
-        <div className="mb-2.5 px-4 flex items-center justify-between gap-2">
-          <p className="text-base font-bold text-gray-900 truncate">
+        <div className="mb-2.5 flex items-center justify-between gap-2 px-4">
+          <p className="truncate text-base font-bold text-gray-900">
             {userName ? `Hello, ${userName}` : 'All Cards'}
           </p>
 
           {cards.length > 1 && (
             <div
-              className="flex items-center gap-1.5 shrink-0"
+              className="flex shrink-0 items-center gap-1.5"
               aria-label={`Card ${safeIndex + 1} of ${cards.length}`}
             >
               {cards.map((card, idx) => (
@@ -54,7 +54,7 @@ export default function MobileView({ cards, userName }: MobileViewProps) {
                   type="button"
                   onClick={() => scrollToCard(idx)}
                   aria-label={`View ${card.name}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  className={`h-1.5 cursor-pointer rounded-full transition-all ${
                     idx === safeIndex ? 'w-4 bg-blue-600' : 'w-1.5 bg-gray-300'
                   }`}
                 />
@@ -65,21 +65,21 @@ export default function MobileView({ cards, userName }: MobileViewProps) {
       )}
 
       {/* Carousel Wrapper */}
-        {/* Swipeable Snap Container */}
-        <div
-          ref={scrollRef}
-          onScroll={handleScroll}
-          className="flex overflow-x-auto snap-x snap-mandatory pb-6 w-full scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {cards.map((card) => (
-            <div
-              key={card.id}
-              className="w-full flex-none snap-center px-4 flex justify-center"
-            >
-              <CardDisplay card={card} />
-            </div>
-          ))}
-        </div>
+      {/* Swipeable Snap Container */}
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        className="flex w-full snap-x snap-mandatory scrollbar-none overflow-x-auto pb-6 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {cards.map((card) => (
+          <div
+            key={card.id}
+            className="flex w-full flex-none snap-center justify-center px-4"
+          >
+            <CardDisplay card={card} />
+          </div>
+        ))}
       </div>
+    </div>
   );
 }

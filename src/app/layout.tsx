@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs';
+import {
+  ClerkProvider,
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from '@clerk/nextjs';
 import { Suspense } from 'react';
 import './globals.css';
 
@@ -13,11 +19,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <ClerkProvider>
       <html lang="en" className="h-full antialiased">
-        <body className="min-h-full flex flex-col bg-gray-100 font-sans">
-          <header className="sticky top-0 z-10 flex justify-between items-center gap-2 px-4 py-3 sm:px-6 sm:py-4 bg-white border-b border-gray-200 shadow-sm">
+        <body className="flex min-h-full flex-col bg-gray-100 font-sans">
+          <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-gray-200 bg-white px-4 py-3 shadow-sm sm:px-6 sm:py-4">
             <Link
               href="/"
-              className="text-lg sm:text-2xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap hover:text-blue-600 transition-colors"
+              className="text-lg font-extrabold tracking-tight whitespace-nowrap text-gray-900 transition-colors hover:text-blue-600 sm:text-2xl"
             >
               Benefit Tracker
             </Link>
@@ -26,12 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Show when="signed-out">
                 <div className="flex items-center gap-2 sm:gap-3">
                   <SignInButton mode="modal">
-                    <button className="text-blue-600 font-medium text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 hover:bg-blue-50 rounded-full transition-colors whitespace-nowrap cursor-pointer">
+                    <button className="cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap text-blue-600 transition-colors hover:bg-blue-50 sm:px-4 sm:py-2 sm:text-sm">
                       Sign In
                     </button>
                   </SignInButton>
                   <SignUpButton mode="modal">
-                    <button className="bg-blue-600 text-white rounded-full font-medium text-xs sm:text-sm px-3.5 py-1.5 sm:px-5 sm:py-2 cursor-pointer hover:bg-blue-700 transition-colors whitespace-nowrap">
+                    <button className="cursor-pointer rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-blue-700 sm:px-5 sm:py-2 sm:text-sm">
                       Sign Up
                     </button>
                   </SignUpButton>
@@ -42,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div className="flex items-center gap-2.5 sm:gap-4">
                   <Link
                     href="/wallet"
-                    className="bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-full font-medium text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 transition-colors whitespace-nowrap"
+                    className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-blue-700 transition-colors hover:bg-blue-100 sm:px-4 sm:py-2 sm:text-sm"
                   >
                     Manage Wallet
                   </Link>
