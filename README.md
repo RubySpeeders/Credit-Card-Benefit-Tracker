@@ -117,7 +117,7 @@ Clerk needs a public URL to notify your local database when a new user signs up 
 
 1. Open [http://localhost:3000](http://localhost:3000) and click **Sign Up** to create a test account.
 2. Verify in your terminals:
-   - **ngrok terminal:** `POST /api/webhooks/clerk 200 OK` *(you can also inspect raw payloads at [http://127.0.0.1:4040](http://127.0.0.1:4040))*.
+   - **ngrok terminal:** `POST /api/webhooks/clerk 200 OK` _(you can also inspect raw payloads at [http://127.0.0.1:4040](http://127.0.0.1:4040))_.
    - **Next.js terminal:** `User user_... synced to database`.
 3. Open Prisma Studio (`npx prisma studio`), click **User**, and refresh to confirm the new user row exists.
 
@@ -132,26 +132,26 @@ Whenever you come back to work on the app locally:
 1. **Terminal 1 (App):** Run `npm run dev` → app runs at `http://localhost:3000`.
 2. **Terminal 2 (Only needed if testing new user sign-ups):**
    - Run `ngrok http 3000`.
-   - *Free plan gotcha:* ngrok generates a **new URL** every time you restart it. Update your Endpoint URL in **Clerk Dashboard → Webhooks** to `https://<new-ngrok-url>/api/webhooks/clerk` (keep the same endpoint so your `CLERK_WEBHOOK_SIGNING_SECRET` doesn't change).
+   - _Free plan gotcha:_ ngrok generates a **new URL** every time you restart it. Update your Endpoint URL in **Clerk Dashboard → Webhooks** to `https://<new-ngrok-url>/api/webhooks/clerk` (keep the same endpoint so your `CLERK_WEBHOOK_SIGNING_SECRET` doesn't change).
 3. **Terminal 3 (Optional DB Viewer):** Run `npx prisma studio` to inspect tables.
 
 ---
 
 ## Useful Prisma Commands
 
-| Command | What it does |
-| --- | --- |
-| `npx prisma db push` | Syncs `prisma/schema.prisma` changes directly to Postgres |
+| Command               | What it does                                                                 |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `npx prisma db push`  | Syncs `prisma/schema.prisma` changes directly to Postgres                    |
 | `npx prisma generate` | Regenerates TypeScript types after any schema change (required in Prisma v7) |
-| `npx prisma db seed` | Runs `prisma/seed.ts` via `tsx` (configured in `prisma.config.ts`) |
-| `npx prisma studio` | Opens a local web UI to view/edit database rows |
+| `npx prisma db seed`  | Runs `prisma/seed.ts` via `tsx` (configured in `prisma.config.ts`)           |
+| `npx prisma studio`   | Opens a local web UI to view/edit database rows                              |
 
 ---
 
 ## Deploying to Vercel
 
 1. **Environment Variables:** Add `DATABASE_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, and `CLERK_WEBHOOK_SIGNING_SECRET` in **Vercel Dashboard → Project Settings → Environment Variables**.
-   - *Note:* Ignore Vercel's warning about the `NEXT_PUBLIC_` prefix for `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`—that key is intentionally public.
+   - _Note:_ Ignore Vercel's warning about the `NEXT_PUBLIC_` prefix for `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`—that key is intentionally public.
    - Always **Redeploy** after adding or editing environment variables in Vercel.
 2. **Prisma Build Hook:** `package.json` includes `"postinstall": "prisma generate"` so Vercel builds the Prisma Client before running `next build`.
 3. **Production Webhooks:** When launching to production, switch Clerk to a **Production** instance, update Vercel's env vars with your live keys, and point your Clerk webhook endpoint to `https://<your-live-domain>/api/webhooks/clerk`.

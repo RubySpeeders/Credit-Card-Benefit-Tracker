@@ -73,12 +73,15 @@ export default function CardDisplay({ card }: CardDisplayProps) {
   };
 
   // Group benefits by reset_interval
-  const groupedBenefits = card.benefits.reduce<Record<string, Benefit[]>>((acc, benefit) => {
-    const key = benefit.reset_interval;
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(benefit);
-    return acc;
-  }, {});
+  const groupedBenefits = card.benefits.reduce<Record<string, Benefit[]>>(
+    (acc, benefit) => {
+      const key = benefit.reset_interval;
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(benefit);
+      return acc;
+    },
+    {}
+  );
 
   // Sort groups in logical frequency order (any unexpected intervals go at the end)
   const sortedIntervals = Object.keys(groupedBenefits).sort((a, b) => {
@@ -88,11 +91,15 @@ export default function CardDisplay({ card }: CardDisplayProps) {
   });
 
   return (
-    <div className="w-full max-w-md p-4 sm:p-6 bg-gray-50 border border-gray-200 rounded-xl shadow-md">
-      <div className="mb-4 sm:mb-5 border-b border-gray-200 pb-3 sm:pb-4">
-        <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">{card.issuer}</p>
-        <h2 className="text-lg sm:text-xl font-bold text-gray-900 leading-tight mt-1">{card.name}</h2>
-        <p className="mt-1.5 text-xs sm:text-sm font-medium text-gray-600">
+    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-gray-50 p-4 shadow-md sm:p-6">
+      <div className="mb-4 border-b border-gray-200 pb-3 sm:mb-5 sm:pb-4">
+        <p className="text-xs font-bold tracking-wider text-gray-500 uppercase">
+          {card.issuer}
+        </p>
+        <h2 className="mt-1 text-lg leading-tight font-bold text-gray-900 sm:text-xl">
+          {card.name}
+        </h2>
+        <p className="mt-1.5 text-xs font-medium text-gray-600 sm:text-sm">
           Annual Fee: ${card.annual_fee}
         </p>
       </div>
@@ -100,7 +107,7 @@ export default function CardDisplay({ card }: CardDisplayProps) {
       <div className="space-y-4">
         {sortedIntervals.map((interval) => (
           <div key={interval}>
-            <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-1">
+            <h3 className="mb-2 px-1 text-xs font-bold tracking-wider text-gray-500 uppercase">
               {INTERVAL_LABELS[interval] ?? interval}
             </h3>
             <div className="space-y-2">

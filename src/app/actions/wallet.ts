@@ -9,10 +9,7 @@ export type WalletSelection = {
   anniversaryMonth: number; // 0 = Jan ... 11 = Dec
 };
 
-function buildOpenDateFromMonth(
-  anniversaryMonth: number,
-  now: Date = new Date()
-): Date {
+function buildOpenDateFromMonth(anniversaryMonth: number, now: Date = new Date()): Date {
   const month = Math.max(0, Math.min(11, Math.floor(anniversaryMonth)));
   const currentYear = now.getUTCFullYear();
   const currentMonth = now.getUTCMonth();
@@ -28,9 +25,8 @@ async function syncClerkUserToDb(userId: string) {
   try {
     const clerkUser = await currentUser();
     const primaryEmail =
-      clerkUser?.emailAddresses.find(
-        (e) => e.id === clerkUser.primaryEmailAddressId
-      )?.emailAddress ?? clerkUser?.emailAddresses[0]?.emailAddress;
+      clerkUser?.emailAddresses.find((e) => e.id === clerkUser.primaryEmailAddressId)
+        ?.emailAddress ?? clerkUser?.emailAddresses[0]?.emailAddress;
 
     if (primaryEmail) {
       email = primaryEmail;
@@ -89,9 +85,7 @@ export async function saveWalletSelections(selections: WalletSelection[]) {
   // Guarantees the Clerk user exists in Local Dev, Vercel Preview, and Production DBs
   await syncClerkUserToDb(userId);
 
-  const selectionMap = new Map(
-    selections.map((s) => [s.cardId, s.anniversaryMonth])
-  );
+  const selectionMap = new Map(selections.map((s) => [s.cardId, s.anniversaryMonth]));
 
   // 1. Fetch the user's current wallet rows (including open_date)
   const existingUserCards = await prisma.userCard.findMany({
@@ -99,9 +93,7 @@ export async function saveWalletSelections(selections: WalletSelection[]) {
     select: { id: true, card_id: true, open_date: true },
   });
 
-  const existingByCardId = new Map(
-    existingUserCards.map((uc) => [uc.card_id, uc])
-  );
+  const existingByCardId = new Map(existingUserCards.map((uc) => [uc.card_id, uc]));
 
   // 2. Compute removed cards, newly added cards, and existing cards with updated months
   const userCardIdsToRemove = existingUserCards
@@ -115,9 +107,7 @@ export async function saveWalletSelections(selections: WalletSelection[]) {
   const cardsToUpdate = existingUserCards
     .filter((uc) => {
       const nextMonth = selectionMap.get(uc.card_id);
-      return (
-        nextMonth !== undefined && uc.open_date.getUTCMonth() !== nextMonth
-      );
+      return nextMonth !== undefined && uc.open_date.getUTCMonth() !== nextMonth;
     })
     .map((uc) => ({
       id: uc.id,

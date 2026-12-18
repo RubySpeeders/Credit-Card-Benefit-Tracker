@@ -38,11 +38,7 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
 
   // Find the start of the current reset window for this specific benefit
   const now = new Date();
-  const periodStart = getPeriodStart(
-    benefit.reset_interval,
-    userCard.open_date,
-    now
-  );
+  const periodStart = getPeriodStart(benefit.reset_interval, userCard.open_date, now);
 
   // Check if a usage record exists in the current period
   const existingUsage = await prisma.userBenefitUsage.findFirst({
