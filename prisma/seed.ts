@@ -8,10 +8,30 @@ const adapter = new PrismaPg({
 
 const prisma = new PrismaClient({ adapter });
 
+type SeedBenefit = {
+  id: string;
+  title: string;
+  monetary_value: number;
+  reset_interval: string;
+  description: string;
+  max_uses?: number;
+  unit_label?: string;
+};
+
+type SeedCard = {
+  id: string;
+  name: string;
+  issuer: string;
+  annual_fee: number;
+  benefits: SeedBenefit[];
+};
+
+const cards: SeedCard[] = cardsData;
+
 async function main() {
   console.log('Start seeding...');
 
-  for (const card of cardsData) {
+  for (const card of cards) {
     await prisma.card.upsert({
       where: { id: card.id },
       update: {
@@ -28,6 +48,9 @@ async function main() {
     });
 
     for (const benefit of card.benefits) {
+      const maxUses = benefit.max_uses ?? 1;
+      const unitLabel = benefit.unit_label ?? null;
+
       await prisma.benefit.upsert({
         where: { id: benefit.id },
         update: {
@@ -35,6 +58,8 @@ async function main() {
           monetary_value: benefit.monetary_value,
           reset_interval: benefit.reset_interval,
           description: benefit.description,
+          max_uses: maxUses,
+          unit_label: unitLabel,
         },
         create: {
           id: benefit.id,
@@ -43,6 +68,8 @@ async function main() {
           monetary_value: benefit.monetary_value,
           reset_interval: benefit.reset_interval,
           description: benefit.description,
+          max_uses: maxUses,
+          unit_label: unitLabel,
         },
       });
     }

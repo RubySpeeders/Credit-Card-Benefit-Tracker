@@ -5,7 +5,11 @@ import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getPeriodStart } from '@/lib/reset-periods';
 
-export async function toggleBenefitUsage(userCardId: string, benefitId: string) {
+export async function updateBenefitUsage(
+  userCardId: string,
+  benefitId: string,
+  action: 'add' | 'remove'
+) {
   // Verify the user is signed in
   const { userId } = await auth();
   if (!userId) {
@@ -39,42 +43,60 @@ export async function toggleBenefitUsage(userCardId: string, benefitId: string) 
   // Find the start of the current reset window for this specific benefit
   const now = new Date();
   const periodStart = getPeriodStart(benefit.reset_interval, userCard.open_date, now);
+  const maxUses = Math.max(1, benefit.max_uses ?? 1);
 
-  // Check if a usage record exists in the current period
-  const existingUsage = await prisma.userBenefitUsage.findFirst({
+  if (action === 'remove') {
+    if (maxUses === 1) {
+      await prisma.userBenefitUsage.deleteMany({
+        where: {
+          user_card_id: userCardId,
+          benefit_id: benefitId,
+          used_date: { gte: periodStart },
+        },
+      });
+    } else {
+      const latestUsage = await prisma.userBenefitUsage.findFirst({
+        where: {
+          user_card_id: userCardId,
+          benefit_id: benefitId,
+          used_date: { gte: periodStart },
+        },
+        orderBy: { used_date: 'desc' },
+      });
+
+      if (latestUsage) {
+        await prisma.userBenefitUsage.deleteMany({
+          where: { id: latestUsage.id },
+        });
+      }
+    }
+
+    revalidatePath('/');
+    return { success: true };
+  }
+
+  // action === 'add': cap inserts in the current period at maxUses
+  const currentCount = await prisma.userBenefitUsage.count({
     where: {
       user_card_id: userCardId,
       benefit_id: benefitId,
-      used_date: {
-        gte: periodStart,
-      },
+      used_date: { gte: periodStart },
     },
   });
 
-  if (existingUsage) {
-    // Remove usage row(s) from the current period only, keeping historical rows intact
-    await prisma.userBenefitUsage.deleteMany({
-      where: {
+  if (currentCount < maxUses) {
+    const perUseValue = Math.round(benefit.monetary_value / maxUses);
+
+    await prisma.userBenefitUsage.create({
+      data: {
         user_card_id: userCardId,
         benefit_id: benefitId,
-        used_date: {
-          gte: periodStart,
-        },
+        used_date: now,
+        amount_saved: perUseValue,
       },
     });
-    revalidatePath('/');
-    return { used: false };
   }
 
-  await prisma.userBenefitUsage.create({
-    data: {
-      user_card_id: userCardId,
-      benefit_id: benefitId,
-      used_date: now,
-      amount_saved: benefit.monetary_value,
-    },
-  });
-
   revalidatePath('/');
-  return { used: true };
+  return { success: true };
 }

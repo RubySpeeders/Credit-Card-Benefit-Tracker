@@ -27,6 +27,12 @@ export function getPeriodStart(
       // Jan 1 of the current year
       return new Date(Date.UTC(year, 0, 1));
 
+    case 'medallion-year': {
+      // Delta Medallion Year runs Feb 1 (month 1) through Jan 31
+      const startYear = month >= 1 ? year : year - 1;
+      return new Date(Date.UTC(startYear, 1, 1));
+    }
+
     case 'anniversary': {
       // 1st of the card's anniversary month (most recent occurrence)
       const openMonth = openDate.getUTCMonth();

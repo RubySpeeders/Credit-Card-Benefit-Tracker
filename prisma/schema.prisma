@@ -39,8 +39,10 @@ model Benefit {
   monetary_value Int            //[cite: 1]
   reset_interval String         // e.g., monthly, quarterly, annual[cite: 1]         
   description    String         @default("")
-  
-  card           Card           @relation(fields: [card_id], references: [id])
+  max_uses       Int                @default(1)
+  unit_label     String?
+
+  card           Card               @relation(fields: [card_id], references: [id])
   usages         UserBenefitUsage[]
 }
 
