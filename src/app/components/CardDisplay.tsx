@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import BenefitItem, { Benefit } from './BenefitItem';
-import { toggleBenefitUsage } from '@/app/actions/benefits';
+import { updateBenefitUsage } from '@/app/actions/benefits';
 
 export type Card = {
   id: string;
@@ -11,7 +11,7 @@ export type Card = {
   annual_fee: number;
   benefits: Benefit[];
   userCardId?: string;
-  usedBenefitIds?: string[];
+  benefitUsageCounts?: Record<string, number>;
 };
 
 interface CardDisplayProps {
@@ -23,6 +23,7 @@ const INTERVAL_ORDER = [
   'quarterly',
   'semi-annually',
   'annually',
+  'medallion-year',
   'anniversary',
   'every-4-years',
 ];
@@ -32,43 +33,44 @@ const INTERVAL_LABELS: Record<string, string> = {
   quarterly: 'Quarterly',
   'semi-annually': 'Semi-Annually',
   annually: 'Annually',
+  'medallion-year': 'Medallion Year (Resets Feb 1)',
   anniversary: 'Card Anniversary',
   'every-4-years': 'Every 4 Years',
 };
 
 export default function CardDisplay({ card }: CardDisplayProps) {
-  const [usedBenefits, setUsedBenefits] = useState<Set<string>>(
-    () => new Set(card.usedBenefitIds ?? [])
+  const [usageCounts, setUsageCounts] = useState<Record<string, number>>(
+    () => card.benefitUsageCounts ?? {}
   );
 
-  const handleToggle = async (benefitId: string) => {
-    const wasUsed = usedBenefits.has(benefitId);
+  const handleUpdateUsage = async (benefitId: string, action: 'add' | 'remove') => {
+    const benefit = card.benefits.find((b) => b.id === benefitId);
+    const maxUses = Math.max(1, benefit?.max_uses ?? 1);
+    const currentCount = usageCounts[benefitId] ?? 0;
 
-    setUsedBenefits((prev) => {
-      const next = new Set(prev);
-      if (wasUsed) {
-        next.delete(benefitId);
-      } else {
-        next.add(benefitId);
-      }
-      return next;
-    });
+    if (action === 'add' && currentCount >= maxUses) return;
+    if (action === 'remove' && currentCount <= 0) return;
 
+    const delta = action === 'add' ? 1 : -1;
+
+    // Optimistically update count immediately
+    setUsageCounts((prev) => ({
+      ...prev,
+      [benefitId]: Math.min(maxUses, Math.max(0, (prev[benefitId] ?? 0) + delta)),
+    }));
+
+    //  Stop here if signed out (preview mode)
     if (!card.userCardId) return;
 
+    // Persist to Postgres; revert delta if the call fails
     try {
-      await toggleBenefitUsage(card.userCardId, benefitId);
+      await updateBenefitUsage(card.userCardId, benefitId, action);
     } catch (error) {
-      console.error('Failed to toggle benefit:', error);
-      setUsedBenefits((prev) => {
-        const reverted = new Set(prev);
-        if (wasUsed) {
-          reverted.add(benefitId);
-        } else {
-          reverted.delete(benefitId);
-        }
-        return reverted;
-      });
+      console.error('Failed to update benefit usage:', error);
+      setUsageCounts((prev) => ({
+        ...prev,
+        [benefitId]: Math.min(maxUses, Math.max(0, (prev[benefitId] ?? 0) - delta)),
+      }));
     }
   };
 
@@ -115,8 +117,8 @@ export default function CardDisplay({ card }: CardDisplayProps) {
                 <BenefitItem
                   key={benefit.id}
                   benefit={benefit}
-                  isUsed={usedBenefits.has(benefit.id)}
-                  onToggle={handleToggle}
+                  usedCount={usageCounts[benefit.id] ?? 0}
+                  onUpdateUsage={handleUpdateUsage}
                 />
               ))}
             </div>

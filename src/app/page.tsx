@@ -88,19 +88,26 @@ async function DashboardContent() {
   const now = new Date();
 
   const cards = userCards.map((uc) => {
-    const usedBenefitIds = uc.card.benefits
-      .filter((benefit) => {
-        const periodStart = getPeriodStart(benefit.reset_interval, uc.open_date, now);
-        return uc.usages.some(
-          (usage) => usage.benefit_id === benefit.id && usage.used_date >= periodStart
+    const benefitUsageCounts: Record<string, number> = {};
+
+    for (const benefit of uc.card.benefits) {
+      const periodStart = getPeriodStart(benefit.reset_interval, uc.open_date, now);
+      const count = uc.usages.filter(
+        (usage) => usage.benefit_id === benefit.id && usage.used_date >= periodStart
+      ).length;
+
+      if (count > 0) {
+        benefitUsageCounts[benefit.id] = Math.min(
+          count,
+          Math.max(1, benefit.max_uses ?? 1)
         );
-      })
-      .map((benefit) => benefit.id);
+      }
+    }
 
     return {
       ...uc.card,
       userCardId: uc.id,
-      usedBenefitIds,
+      benefitUsageCounts,
     };
   });
 
