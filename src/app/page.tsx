@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { currentUser, type User } from '@clerk/nextjs/server';
 import DesktopView from '../app/components/DesktopView';
 import MobileView from '../app/components/MobileView';
+import LandingPage from './components/LandingPage';
 import Loading from './wallet/loading';
 import { prisma } from '@/lib/prisma';
 import { getPeriodStart } from '@/lib/reset-periods';
@@ -25,23 +26,9 @@ function getDisplayName(user: User): string {
 async function DashboardContent() {
   const user = await currentUser();
 
-  // Signed-out visitor: show all cards as a preview
+  // Signed-out visitor: show static landing page (zero DB queries)
   if (!user) {
-    const allCards = await prisma.card.findMany({
-      include: { benefits: true },
-      orderBy: { issuer: 'asc' },
-    });
-
-    return (
-      <>
-        <div className="mx-4 mb-3 max-w-2xl rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-center text-xs text-blue-800 sm:mx-auto sm:mb-6 sm:px-4 sm:py-3 sm:text-sm">
-          Previewing all available cards. Sign in or sign up above to build your personal
-          wallet.
-        </div>
-        <DesktopView cards={allCards} />
-        <MobileView cards={allCards} />
-      </>
-    );
+    return <LandingPage />;
   }
 
   const userName = getDisplayName(user);
