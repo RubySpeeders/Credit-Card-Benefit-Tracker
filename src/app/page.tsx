@@ -1,8 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { currentUser, type User } from '@clerk/nextjs/server';
-import DesktopView from '../app/components/DesktopView';
-import MobileView from '../app/components/MobileView';
+import WalletDashboard from './components/WalletDashboard';
 import LandingPage from './components/LandingPage';
 import Loading from './wallet/loading';
 import { prisma } from '@/lib/prisma';
@@ -33,7 +32,7 @@ async function DashboardContent() {
 
   const userName = getDisplayName(user);
 
-  // Signed-in user: fetch saved wallet cards + usage timestamps
+  // Signed-in user: fetch saved wallet cards + usage timestamps & saved amounts
   const userCards = await prisma.userCard.findMany({
     where: { user_id: user.id },
     include: {
@@ -44,6 +43,7 @@ async function DashboardContent() {
         select: {
           benefit_id: true,
           used_date: true,
+          amount_saved: true,
         },
       },
     },
@@ -73,36 +73,55 @@ async function DashboardContent() {
   }
 
   const now = new Date();
+  const currentYear = now.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(currentYear, 0, 1));
 
   const cards = userCards.map((uc) => {
     const benefitUsageCounts: Record<string, number> = {};
+    const currentYearUsageCounts: Record<string, number> = {};
 
     for (const benefit of uc.card.benefits) {
       const periodStart = getPeriodStart(benefit.reset_interval, uc.open_date, now);
-      const count = uc.usages.filter(
-        (usage) => usage.benefit_id === benefit.id && usage.used_date >= periodStart
-      ).length;
+      const maxUses = Math.max(1, benefit.max_uses ?? 1);
 
-      if (count > 0) {
-        benefitUsageCounts[benefit.id] = Math.min(
-          count,
-          Math.max(1, benefit.max_uses ?? 1)
-        );
+      const activeUsages = uc.usages.filter(
+        (usage) => usage.benefit_id === benefit.id && usage.used_date >= periodStart
+      );
+
+      if (activeUsages.length > 0) {
+        benefitUsageCounts[benefit.id] = Math.min(activeUsages.length, maxUses);
+
+        const activeThisYear = activeUsages.filter(
+          (usage) => usage.used_date >= yearStart
+        ).length;
+        if (activeThisYear > 0) {
+          currentYearUsageCounts[benefit.id] = Math.min(activeThisYear, maxUses);
+        }
       }
     }
+
+    const yearSaved = uc.usages
+      .filter((usage) => usage.used_date >= yearStart)
+      .reduce((sum, usage) => sum + usage.amount_saved, 0);
 
     return {
       ...uc.card,
       userCardId: uc.id,
       benefitUsageCounts,
+      currentYearUsageCounts,
+      yearSaved,
     };
   });
 
+  const walletKey = cards.map((c) => c.userCardId).join(',');
+
   return (
-    <>
-      <DesktopView cards={cards} userName={userName} />
-      <MobileView cards={cards} userName={userName} />
-    </>
+    <WalletDashboard
+      key={walletKey}
+      cards={cards}
+      userName={userName}
+      currentYear={currentYear}
+    />
   );
 }
 
