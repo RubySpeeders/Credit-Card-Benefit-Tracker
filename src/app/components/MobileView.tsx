@@ -82,11 +82,11 @@ export default function MobileView({
       )}
 
       {/* Annual Savings Banner */}
-      {savingsBanner && (
+      {/* {savingsBanner && (
         <div className="mb-3 flex justify-center px-4">
           <div className="w-full max-w-md">{savingsBanner}</div>
         </div>
-      )}
+      )} */}
 
       {/* Carousel Wrapper with Edge Swipe Arrows */}
       <div className="relative w-full">
