@@ -15,9 +15,20 @@ async function WalletDataFetcher() {
     redirect('/');
   }
 
-  const allCards = await prisma.card.findMany({
-    orderBy: { issuer: 'asc' },
+  const rawCards = await prisma.card.findMany({
+    orderBy: [{ issuer: 'asc' }, { name: 'asc' }],
+    include: {
+      benefits: {
+        where: { reset_interval: 'anniversary' },
+        select: { id: true },
+      },
+    },
   });
+
+  const allCards = rawCards.map(({ benefits, ...card }) => ({
+    ...card,
+    hasAnniversaryBenefit: benefits.length > 0,
+  }));
 
   const userCards = await prisma.userCard.findMany({
     where: { user_id: user.id },

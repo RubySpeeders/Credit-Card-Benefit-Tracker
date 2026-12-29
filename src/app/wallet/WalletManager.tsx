@@ -5,8 +5,12 @@ import { useRouter } from 'next/navigation';
 import { Card } from '@prisma/client';
 import { saveWalletSelections, WalletSelection } from '../actions/wallet';
 
+export type WalletCard = Card & {
+  hasAnniversaryBenefit: boolean;
+};
+
 interface WalletManagerProps {
-  allCards: Card[];
+  allCards: WalletCard[];
   initialOwnedCards: WalletSelection[];
   userId?: string;
 }
@@ -176,7 +180,7 @@ export default function WalletManager({
                 </div>
               </label>
 
-              {isSelected && (
+              {isSelected && card.hasAnniversaryBenefit && (
                 <div className="mx-4 flex flex-col gap-2 border-t border-gray-200/70 pt-2.5 pb-3.5 pl-9 sm:flex-row sm:items-center sm:justify-between">
                   <label
                     htmlFor={`anniversary-${card.id}`}
@@ -199,7 +203,6 @@ export default function WalletManager({
                       ))}
                     </select>
 
-                    {/* Custom Caret — adjust right-3 to nudge it closer or further from the border */}
                     <svg
                       className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-gray-500"
                       fill="none"
