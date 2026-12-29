@@ -51,7 +51,7 @@
       {
         "id": "amex-plat-clear",
         "title": "CLEAR Plus Credit",
-        "monetary_value": 199,
+        "monetary_value": 219,
         "reset_interval": "annually",
         "description": "Up to $199 per calendar year toward a CLEAR Plus membership."
       },
@@ -68,6 +68,21 @@
         "monetary_value": 200,
         "reset_interval": "annually",
         "description": "Up to $200 in statement credits each calendar year on Oura Ring purchases at ouraring.com (enrollment required)."
+      }
+    ]
+  },
+  {
+    "id": "amex-platinum-additional-card",
+    "name": "The Platinum Card from American Express Additional Card",
+    "issuer": "American Express",
+    "annual_fee": 195,
+    "benefits": [
+      {
+        "id": "amex-plat-global-entry",
+        "title": "Global Entry / TSA PreCheck",
+        "monetary_value": 120,
+        "reset_interval": "every-4-years",
+        "description": "Up to $120 every 4 years for Global Entry (or up to $85 every 4.5 years for TSA PreCheck)."
       }
     ]
   },
